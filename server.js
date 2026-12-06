@@ -9,16 +9,26 @@ const app = express();
 const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:3000',
+<<<<<<< HEAD
   'https://nexus-spa-frontend.vercel.app', // Tumhara Vercel URL
+=======
+  'https://nexus-spa-frontend.vercel.app',
+>>>>>>> 082d3cab88bea679dc8037d0862d3df7008f3336
   process.env.FRONTEND_URL,
 ].filter(Boolean);
 
 app.use(
   cors({
     origin: (origin, cb) => {
+<<<<<<< HEAD
       if (!origin) return cb(null, true); // Postman/curl
       if (allowedOrigins.includes(origin)) return cb(null, true);
       console.log('❌ CORS Blocked for:', origin);
+=======
+      if (!origin) return cb(null, true);
+      if (allowedOrigins.includes(origin)) return cb(null, true);
+      console.log('❌ CORS Blocked for:', origin); // Debugging ke liye
+>>>>>>> 082d3cab88bea679dc8037d0862d3df7008f3336
       return cb(new Error(`CORS blocked for origin: ${origin}`));
     },
     credentials: true,
@@ -43,6 +53,7 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: err.message });
 });
 
+<<<<<<< HEAD
 // ---------- SERVER START & DB CONNECT ----------
 const PORT = process.env.PORT || 5000;
 
@@ -60,3 +71,10 @@ const startServer = async () => {
 };
 
 startServer();
+=======
+// ---------- SERVER START ----------
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`🚀 Server running on port ${PORT}`);
+});
+>>>>>>> 082d3cab88bea679dc8037d0862d3df7008f3336
